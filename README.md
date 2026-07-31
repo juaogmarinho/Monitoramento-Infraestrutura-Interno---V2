@@ -1,4 +1,4 @@
-# Monitoramento de Infraestrutura
+# Infrastructure Monitoring Platform
 
 ### Zabbix • Grafana • Hyper-V • SMTP
 
@@ -12,15 +12,15 @@
 
 ---
 
-## 📸 Demonstração
+## 📸 Screenshots
 
-### 🖥️ Monitoramento de Servidores
+### 🖥️ Server Monitoring
 
 <p align="center">
   <img src="https://i.imgur.com/W96T2kV.png" width="900"/>
 </p>
 
-### 🖨️ Monitoramento de Impressoras
+### 🖨️ Printer Monitoring
 
 <p align="center">
   <img src="https://i.imgur.com/BqbBxdp.png" width="900"/>
@@ -30,92 +30,86 @@
 
 ---
 
-## 🧠 Sobre o Projeto
+## 🧠 About the Project
+ 
+This project provides a centralized, real-time view of the IT infrastructure using **Zabbix** and **Grafana**, enabling continuous monitoring of servers, services, and network printers.
+ 
+In addition to traditional monitoring, an **SMTP-based integration** was implemented to automatically collect and display **printer toner levels**, making it easier to track consumables and plan replacements proactively.
 
-Este projeto tem como objetivo fornecer uma visão centralizada e em tempo real da infraestrutura de TI por meio do **Zabbix** e **Grafana**, permitindo o acompanhamento contínuo de servidores, serviços e impressoras.
+The platform enables monitoring of:
 
-Além do monitoramento tradicional, foi implementada uma integração utilizando **SMTP**, permitindo coletar e exibir automaticamente as informações de **porcentagem de toner** das impressoras, facilitando o acompanhamento do nível de suprimentos e o planejamento de reposições.
-
-Com ele é possível acompanhar:
-
-* 🖥️ Servidores (CPU, memória e uptime)
-* 🧾 Serviços internos
-* 🖨️ Impressoras de rede
-* 🟢 Porcentagem de toner das impressoras (via SMTP)
-* 📊 Indicadores de performance em tempo real
+* 🖥️ Servers (CPU, momory and uptime)
+* 🧾 Internal Services
+* 🖨️ Network Printers
+* 🟢 Printer Toner Levels (via SMTP)
+* 📊 Real-Time Performance Metrics
 
 ---
 
-## 🏗️ Arquitetura da Solução
+## 🏗️ Solution Architecture
 
 ```mermaid
 graph LR
-    A[Servidores / Impressoras / Dispositivos] --> B[Zabbix]
-    B --> C[Banco de Dados]
+    A[Servers / Printers / Devices] --> B[Zabbix]
+    B --> C[Database]
     C --> D[Grafana]
-    D --> E[Dashboard Web]
+    D --> E[Web Dashboard]
 ```
 
 ---
 
-## 🧩 Stack Tecnológica
+## 🧩 Technology Stack
 
-| Tecnologia           | Função                                                         |
+| Technology           | Purpose                                                        |
 | -------------------- | -------------------------------------------------------------- |
-| 🔴 **Zabbix**        | Monitoramento e coleta de dados                                |
-| 🟠 **Grafana**       | Dashboards e visualização                                      |
-| 🔵 **Hyper-V**       | Virtualização das máquinas                                     |
-| 🟢 **Ubuntu Server** | Hospedagem do Grafana                                          |
-| 📧 **SMTP**          | Coleta das informações de porcentagem de toner das impressoras |
+| 🔴 **Zabbix**        | Monitoring and Data Collection                                 |
+| 🟠 **Grafana**       | Dashboards and Data Visualization                              |
+| 🔵 **Hyper-V**       | Virtualization Platform                                        |
+| 🟢 **Ubuntu Server** | Grafana Hosting                                                |
+| 📧 **SMTP**          | Printer Toner Information Collection                           |
 
 ---
 
-## ⚙️ Funcionalidades
+## ⚙️ Features
 
-### 🖥️ Monitoramento de Servidores
+### 🖥️ Server Monitoring
+- ✔ Online/Offline Status
+- ✔ CPU Usage
+- ✔ Memory Usage
+- ✔ System Uptime
 
-* ✔ Status Online/Offline
-* ✔ Uso de CPU
-* ✔ Uso de memória
-* ✔ Tempo de atividade (uptime)
-
-### 🧾 Serviços Internos
-
-* ✔ Servidor de arquivos
-* ✔ Servidor de impressão
-* ✔ Serviços corporativos
-
-### 🖨️ Monitoramento de Impressoras
-
-* ✔ Status em tempo real
-* ✔ Endereço IP
-* ✔ Número de série
-* ✔ Localização
-* ✔ Porcentagem de toner
-* ✔ Coleta automática das informações via SMTP
-
+### 🧾 Internal Services
+- ✔ File Server
+- ✔ Print Server
+- ✔ Corporate Services
+ 
+### 🖨️ Printer Monitoring
+- ✔ Real-Time Status
+- ✔ IP Address
+- ✔ Serial Number
+- ✔ Location
+- ✔ Toner Percentage
+- ✔ Automated Data Collection via SMTP
+ 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 Depolyment Guide
 
-### 🔧 Pré-requisitos
-
-* Hyper-V habilitado
+### 🔧 Prerequisities
+* Hyper-V Enabled
 * ISO Ubuntu Server
-* Zabbix Appliance ou instalação manual
+* Zabbix Appliance or manual installation
 * Grafana
 
 ---
 
-### 1️⃣ Criar as Máquinas Virtuais
-
+### 1️⃣ Create the Virtual Machines
 * VM 1: **Zabbix Server**
 * VM 2: **Ubuntu Server + Grafana**
 
 ---
 
-### 2️⃣ Instalar o Grafana
-
+### 2️⃣ Install Grafana
 ```bash
 sudo apt update
 sudo apt install grafana -y
@@ -123,80 +117,72 @@ sudo systemctl enable grafana-server
 sudo systemctl start grafana-server
 ```
 
-Acesse via navegador:
+Access Grafana through:
 
 ```
-http://<IP_DO_SERVIDOR>:3000
+http://<SERVER_IP>:3000
 ```
 
 ---
 
-### 3️⃣ Integrar Grafana com Zabbix
-
-* Instalar o plugin Zabbix no Grafana
-* Configurar o Data Source
-* Conectar ao banco de dados do Zabbix
-
----
-
-### 4️⃣ Configurar o Monitoramento das Impressoras
-
-* Adicionar as impressoras ao Zabbix
-* Configurar a coleta das informações de toner via SMTP
-* Exibir os níveis de toner nos dashboards do Grafana
+### 3️⃣ Integrate Grafana with Zabbix
+- Install the Zabbix Plugin for Grafana
+- Configure the Data Source
+- Connect to the Zabbix Database
 
 ---
 
-## 📊 Dashboards Disponíveis
-
-* 📍 Visão geral da infraestrutura
-* 🖥️ Servidores Hyper-V
-* 🖨️ Impressoras por localização
-* 🟢 Nível de toner das impressoras
-* ⚡ Métricas de performance
+### 4️⃣ Configure Printer Monitoring
+- Add printers to Zabbix
+- Configure toner information collection via SMTP
+- Display toner levels on Grafana dashboards
 
 ---
 
-## 🔐 Segurança
+## 📊 Available Dashboards
+- 📍 Infrastructure Overview
+- 🖥️ Hyper-V Servers
+- 🖨️ Printers by Location
+- 🟢 Printer Toner Levels
+- ⚡ Performance Metrics
 
-* 🔒 Ambiente interno controlado
-* 🔒 Acesso autenticado ao Grafana
-* 🔒 Monitoramento contínuo
+---
+
+## 🔐 Security
+- 🔒 Controlled Internal Environment
+- 🔒 Authenticated Grafana Access
+- 🔒 Continuous Monitoring
 
 ---
 
 ## 📈 Roadmap
-
-* [ ] Alertas via e-mail / Teams / Slack
-* [ ] Monitoramento de rede (switches e roteadores)
-* [ ] Containerização com Docker
-* [ ] API para integração externa
-* [ ] Dashboard público (read-only)
-
----
-
-## ⭐ Destaques do Projeto
-
-* 📊 Dashboard moderno e intuitivo
-* ⚡ Monitoramento em tempo real
-* 🖨️ Monitoramento do nível de toner das impressoras via SMTP
-* 🔄 Alta escalabilidade
-* 🔌 Fácil integração com novos dispositivos
+* [ ] Email / Teams / Slack Alerts
+* [ ] Network Monitoring (Switches and Routers)
+* [ ] Docker Containerization
+* [ ] External API Integration
+* [ ] Public Read-Only Dashboard
 
 ---
 
-## 📁 Estrutura do Repositório
+## ⭐ Project Highlights
+* 📊 Modern and Intuitive Dashboard
+* ⚡ Real-Time Monitoring
+* 🖨️ Printer Toner Tracking via SMTP
+* 🔄 Highly Scalable Architecture
+* 🔌 Easy Integration with New Devices
+  
+---
 
+## 📁 Repository Structure
 ```text
-📦 monitoramento-infra
- ┣ 📂 assets
- ┃ ┣ 📄 servidores.png
- ┃ ┗ 📄 impressoras.png
- ┣ 📄 README.md
-```
+📦 infrastructure-monitoring
+┣ 📂 assets
+┃ ┣ 📄 servers.png
+┃ ┗ 📄 printers.png
+┣ 📄 README.md
 
 ---
 
-## 📜 Licença
-
-Este projeto pode ser utilizado para fins educacionais e corporativos internos.
+## 📜 License
+ 
+This project may be used for educational purposes and internal corporate environments.
